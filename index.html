@@ -4,25 +4,33 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jhawan Group — Vision, Personal Projects &amp; Offerings</title>
-  <meta name="description" content="Official personal group website for Jhawan Group — showcasing our story, achievements, personal projects, team, and what we offer." />
+  <meta name="description" content="Official personal group website for Jhawan Group — showcasing our story, growth charts, personal projects, team, and what we offer." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0d12'/%3E%3Cpath d='M20 18h10v20c0 5-3.5 8-8.5 8H17v-6h3.5c1.8 0 2.5-1 2.5-2.8V18Zm14 0h13v6h-7v6h6v6h-6v4h7v6H34V18Z' fill='%23e2b866'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f4be5e'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2306080e'/%3E%3Cpath d='M20 18h10v20c0 5-3.5 8-8.5 8H17v-6h3.5c1.8 0 2.5-1 2.5-2.8V18Zm14 0h13v6h-7v6h6v6h-6v4h7v6H34V18Z' fill='url(%23g)'/%3E%3C/svg%3E" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="ambient ambient-1" aria-hidden="true"></div>
   <div class="ambient ambient-2" aria-hidden="true"></div>
+  <div class="ambient ambient-3" aria-hidden="true"></div>
 
   <!-- Header / Navigation -->
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="Jhawan Group Home">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="38" height="38" fill="none" aria-hidden="true">
-          <rect width="40" height="40" rx="10" fill="rgba(226,184,102,0.12)" stroke="rgba(226,184,102,0.45)" />
-          <path d="M12.5 11.5h5v11.8c0 3.2-2.1 5.2-5.4 5.2H10v-3.6h1.6c1.2 0 1.9-.7 1.9-2V11.5Zm8.5 0h9v3.6h-5.2v3.3h4.6v3.4h-4.6v3.1h5.4v3.6H21V11.5Z" fill="#e2b866" />
+        <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="jgGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#f6cc7a" />
+              <stop offset="55%" stop-color="#34d399" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+          </defs>
+          <rect width="40" height="40" rx="11" fill="rgba(244,190,94,0.12)" stroke="url(#jgGrad)" stroke-width="1.3" />
+          <path d="M12.5 11.5h5v11.8c0 3.2-2.1 5.2-5.4 5.2H10v-3.6h1.6c1.2 0 1.9-.7 1.9-2V11.5Zm8.5 0h9v3.6h-5.2v3.3h4.6v3.4h-4.6v3.1h5.4v3.6H21V11.5Z" fill="url(#jgGrad)" />
         </svg>
         <span class="brand-text">
           <span class="brand-title" id="brandName">Jhawan Group</span>
@@ -31,12 +39,15 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#about">About</a>
-        <a href="#success">Success</a>
-        <a href="#projects">Projects</a>
-        <a href="#offerings">Offerings</a>
-        <a href="#team">Team</a>
-        <a href="#contact" class="nav-cta">Work With Us</a>
+        <a href="#about"><i data-lucide="compass"></i>About</a>
+        <a href="#success"><i data-lucide="trending-up"></i>Success</a>
+        <a href="#projects"><i data-lucide="layers"></i>Projects</a>
+        <a href="#offerings"><i data-lucide="sparkles"></i>Offerings</a>
+        <a href="#team"><i data-lucide="users"></i>Team</a>
+        <a href="#contact" class="nav-cta">
+          <i data-lucide="send"></i>
+          <span>Work With Us</span>
+        </a>
       </nav>
 
       <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
@@ -48,23 +59,33 @@
   </header>
 
   <main>
-    <!-- Hero -->
+    <!-- Hero with interactive particles & custom abstract art -->
     <section id="home" class="hero">
+      <div class="hero-art-layer" aria-hidden="true"></div>
+      <div id="tsparticles" aria-hidden="true"></div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+
       <div class="container hero-grid">
-        <div class="hero-content reveal">
-          <span class="eyebrow">
+        <div class="hero-content">
+          <span class="eyebrow hero-anim">
             <span class="dot"></span>
             <span id="heroEyebrow">Independent Personal Group</span>
           </span>
-          <h1 id="heroTitle">Building bold ideas together as <span class="gold">Jhawan Group</span>.</h1>
-          <p class="hero-lead" id="heroLead">
-            A tight-knit personal group driven by ambition, hands-on execution, and real results — turning ideas into standout projects and reliable solutions.
+          <h1 id="heroTitle" class="hero-anim">Building bold ideas together as <span class="grad-text">Jhawan Group</span>.</h1>
+          <p class="hero-lead hero-anim" id="heroLead">
+            A vibrant personal group driven by ambition, hands-on execution, and real results — turning bold concepts into standout personal projects and reliable solutions.
           </p>
-          <div class="hero-actions">
-            <a href="#projects" class="btn btn-primary">Explore Projects</a>
-            <a href="#offerings" class="btn btn-secondary">What We Offer</a>
+          <div class="hero-actions hero-anim">
+            <a href="#projects" class="btn btn-primary">
+              <i data-lucide="rocket"></i>
+              <span>Explore Projects</span>
+            </a>
+            <a href="#success" class="btn btn-secondary">
+              <i data-lucide="bar-chart-3"></i>
+              <span>See Our Growth</span>
+            </a>
           </div>
-          <div class="hero-meta">
+          <div class="hero-meta hero-anim">
             <div class="hero-meta-item">
               <strong id="heroCoreCount">3</strong>
               <span>Core Members</span>
@@ -82,22 +103,28 @@
           </div>
         </div>
 
-        <div class="hero-visual reveal">
-          <div class="monogram-card">
+        <div class="hero-visual hero-anim">
+          <div class="monogram-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.22">
+            <div class="monogram-glow"></div>
             <div class="monogram-ring"></div>
             <div class="monogram-ring ring-2"></div>
+            <div class="monogram-ring ring-3"></div>
             <div class="monogram-center">
               <span class="monogram-initials">JG</span>
               <span class="monogram-caption">Jhawan Group</span>
-              <span class="monogram-note">Est. Together</span>
+              <span class="monogram-note">J &middot; H &middot; A &middot; W &middot; A &middot; N</span>
             </div>
             <div class="floating-pill pill-top">
-              <span class="pill-dot"></span>
-              Verified Execution
+              <i data-lucide="shield-check" class="pill-icon emerald"></i>
+              <span>Verified Execution</span>
+            </div>
+            <div class="floating-pill pill-right">
+              <i data-lucide="zap" class="pill-icon cyan"></i>
+              <span>Fast Delivery</span>
             </div>
             <div class="floating-pill pill-bottom">
-              <span class="pill-dot gold-dot"></span>
-              Personal Projects
+              <i data-lucide="award" class="pill-icon gold-ico"></i>
+              <span>Personal Projects</span>
             </div>
           </div>
         </div>
@@ -114,39 +141,40 @@
     <!-- About Section -->
     <section id="about" class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">About Us</span>
-          <h2>Who we are and what drives Jhawan Group</h2>
-          <p id="aboutIntro">
-            Jhawan Group was built on trust, shared ambition, and getting things done right. Together with Yusuf Jhawan and Kaka Jhawan, we focus on personal ventures, practical problem-solving, and lasting partnerships.
-          </p>
+        <div class="section-head gs-reveal">
+          <span class="section-tag"><i data-lucide="compass"></i> About Us</span>
+          <h2>Who we are and what drives <span class="grad-text">Jhawan Group</span></h2>
+          <p id="aboutIntro"></p>
         </div>
 
         <div class="about-grid">
-          <div class="about-story card reveal">
-            <h3>Our Story</h3>
+          <div class="about-story card card-glow gs-reveal">
+            <div class="card-header-inline">
+              <span class="mini-icon gold-bg"><i data-lucide="flame"></i></span>
+              <h3>Our Story</h3>
+            </div>
             <p id="aboutStory1"></p>
             <p id="aboutStory2"></p>
             <div class="pill-row" id="valuesList"></div>
           </div>
 
-          <div class="about-highlights reveal">
-            <div class="highlight-box card">
-              <div class="icon-badge">01</div>
+          <div class="about-highlights">
+            <div class="highlight-box card gs-reveal">
+              <div class="icon-badge gold-bg"><i data-lucide="eye"></i></div>
               <div>
                 <h4>Vision</h4>
                 <p id="aboutVision"></p>
               </div>
             </div>
-            <div class="highlight-box card">
-              <div class="icon-badge">02</div>
+            <div class="highlight-box card gs-reveal">
+              <div class="icon-badge emerald-bg"><i data-lucide="target"></i></div>
               <div>
                 <h4>Mission</h4>
                 <p id="aboutMission"></p>
               </div>
             </div>
-            <div class="highlight-box card">
-              <div class="icon-badge">03</div>
+            <div class="highlight-box card gs-reveal">
+              <div class="icon-badge cyan-bg"><i data-lucide="handshake"></i></div>
               <div>
                 <h4>Promise</h4>
                 <p id="aboutPromise"></p>
@@ -157,17 +185,47 @@
       </div>
     </section>
 
-    <!-- Success & Milestones -->
+    <!-- Success, Interactive Analytics & Milestones -->
     <section id="success" class="section section-alt">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Success &amp; Track Record</span>
-          <h2>Milestones that define our journey</h2>
+        <div class="section-head gs-reveal">
+          <span class="section-tag"><i data-lucide="trending-up"></i> Success &amp; Visual Analytics</span>
+          <h2>Interactive view of our <span class="grad-text">momentum &amp; growth</span></h2>
           <p>
-            From first personal initiatives to completed collaborations, here is how Jhawan Group continues to grow and deliver.
+            Explore how Jhawan Group scales across personal initiatives, collaborations, and completed milestones. Update all chart numbers anytime in <code>data.js</code>.
           </p>
         </div>
 
+        <!-- Interactive Chart.js Analytics Row -->
+        <div class="charts-grid">
+          <div class="card chart-card gs-reveal">
+            <div class="chart-head">
+              <div>
+                <h3>Growth &amp; Impact Index</h3>
+                <p>Cumulative project momentum across quarters</p>
+              </div>
+              <span class="chart-badge"><i data-lucide="activity"></i> Live Chart</span>
+            </div>
+            <div class="chart-wrap">
+              <canvas id="growthChart" aria-label="Jhawan Group growth trajectory chart"></canvas>
+            </div>
+          </div>
+
+          <div class="card chart-card gs-reveal">
+            <div class="chart-head">
+              <div>
+                <h3>Focus Distribution</h3>
+                <p>How we invest effort across pillars</p>
+              </div>
+              <span class="chart-badge badge-cyan"><i data-lucide="pie-chart"></i> Interactive</span>
+            </div>
+            <div class="chart-wrap chart-wrap-donut">
+              <canvas id="focusChart" aria-label="Jhawan Group focus breakdown chart"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <!-- Visual Milestones Timeline -->
         <div class="timeline" id="timelineList"></div>
       </div>
     </section>
@@ -175,11 +233,11 @@
     <!-- Personal Projects -->
     <section id="projects" class="section">
       <div class="container">
-        <div class="section-head section-head-row reveal">
+        <div class="section-head section-head-row gs-reveal">
           <div>
-            <span class="section-tag">Personal Projects</span>
-            <h2>Selected work built by Jhawan Group</h2>
-            <p>Click any project card to view full details, outcomes, and team roles. Swap in your real projects anytime in <code>data.js</code>.</p>
+            <span class="section-tag"><i data-lucide="layers"></i> Personal Projects</span>
+            <h2>Selected work built by <span class="grad-text">Jhawan Group</span></h2>
+            <p>Hover for 3D depth, filter by pillar, and click any card for the full breakdown and outcomes.</p>
           </div>
           <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects"></div>
         </div>
@@ -191,10 +249,10 @@
     <!-- What We Offer -->
     <section id="offerings" class="section section-alt">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">What We Offer</span>
-          <h2>How Jhawan Group can help you</h2>
-          <p>Clear, focused services and collaboration options tailored to your goals.</p>
+        <div class="section-head gs-reveal">
+          <span class="section-tag"><i data-lucide="sparkles"></i> What We Offer</span>
+          <h2>High-impact ways we can <span class="grad-text">work together</span></h2>
+          <p>Vibrant, structured capabilities tailored to your goals — ready to customize in <code>data.js</code>.</p>
         </div>
 
         <div class="offerings-grid" id="offeringsGrid"></div>
@@ -204,10 +262,10 @@
     <!-- Team -->
     <section id="team" class="section">
       <div class="container">
-        <div class="section-head reveal">
-          <span class="section-tag">Core Members</span>
-          <h2>Meet the people behind Jhawan Group</h2>
-          <p>Three minds working as one unit — combining leadership, strategy, and execution.</p>
+        <div class="section-head gs-reveal">
+          <span class="section-tag"><i data-lucide="users"></i> Core Members</span>
+          <h2>Meet the people behind <span class="grad-text">Jhawan Group</span></h2>
+          <p>Three driven partners working as one cohesive unit — combining vision, strategy, and execution.</p>
         </div>
 
         <div class="team-grid" id="teamGrid"></div>
@@ -217,17 +275,20 @@
     <!-- Contact -->
     <section id="contact" class="section section-alt">
       <div class="container contact-grid">
-        <div class="contact-info reveal">
-          <span class="section-tag">Get In Touch</span>
-          <h2>Ready to collaborate with Jhawan Group?</h2>
+        <div class="contact-info gs-reveal">
+          <span class="section-tag"><i data-lucide="message-square"></i> Get In Touch</span>
+          <h2>Ready to build with <span class="grad-text">Jhawan Group</span>?</h2>
           <p>
-            Reach out for partnerships, project ideas, or any service we offer. We respond quickly and value serious conversations.
+            Reach out for partnerships, project ideas, or any service we offer. Click the copy icon next to any contact detail for quick access.
           </p>
           <div class="contact-cards" id="contactCards"></div>
         </div>
 
-        <form class="contact-form card reveal" id="contactForm" novalidate>
-          <h3>Send a Message</h3>
+        <form class="contact-form card card-glow gs-reveal" id="contactForm" novalidate>
+          <div class="card-header-inline">
+            <span class="mini-icon emerald-bg"><i data-lucide="send"></i></span>
+            <h3>Send an Inquiry</h3>
+          </div>
           <div class="field-row">
             <label for="senderName">Your Name</label>
             <input type="text" id="senderName" name="name" placeholder="e.g. Ali Hassan" required />
@@ -249,7 +310,10 @@
             <label for="senderMessage">Message</label>
             <textarea id="senderMessage" name="message" rows="4" placeholder="Tell us about your idea, goal, or project..." required></textarea>
           </div>
-          <button type="submit" class="btn btn-primary btn-block">Send Inquiry</button>
+          <button type="submit" class="btn btn-primary btn-block">
+            <i data-lucide="arrow-right-circle"></i>
+            <span>Send Inquiry</span>
+          </button>
           <p class="form-note" id="formNote" role="status" aria-live="polite"></p>
         </form>
       </div>
@@ -259,7 +323,7 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="footerYear"></span> <strong>Jhawan Group</strong>. All rights reserved.</p>
+      <p>&copy; <span id="footerYear"></span> <strong>Jhawan Group</strong> &middot; Built for bold personal ventures.</p>
       <div class="footer-links">
         <a href="#about">About</a>
         <a href="#success">Success</a>
@@ -273,25 +337,50 @@
   <!-- Project Detail Modal -->
   <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="modal-card">
-      <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">&times;</button>
-      <span class="section-tag" id="modalCategory">Category</span>
-      <h3 id="modalTitle">Project Title</h3>
-      <p class="modal-meta" id="modalMeta"></p>
-      <p class="modal-desc" id="modalDesc"></p>
-      <div class="modal-section">
-        <h4>Key Outcomes</h4>
-        <ul id="modalOutcomes"></ul>
-      </div>
-      <div class="modal-section">
-        <h4>Roles / Focus</h4>
-        <div class="pill-row" id="modalTags"></div>
-      </div>
-      <div class="modal-actions">
-        <a href="#contact" class="btn btn-primary" id="modalInquireBtn">Discuss a Similar Project</a>
-        <button type="button" class="btn btn-secondary" id="modalDoneBtn">Close</button>
+      <button class="modal-close" id="modalClose" type="button" aria-label="Close project details">
+        <i data-lucide="x"></i>
+      </button>
+      <div class="modal-banner" id="modalBanner"></div>
+      <div class="modal-body">
+        <span class="section-tag" id="modalCategory">Category</span>
+        <h3 id="modalTitle">Project Title</h3>
+        <p class="modal-meta" id="modalMeta"></p>
+        <div class="progress-block">
+          <div class="progress-label">
+            <span>Completion</span>
+            <strong id="modalProgressVal">100%</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="modalProgressFill"></div>
+          </div>
+        </div>
+        <p class="modal-desc" id="modalDesc"></p>
+        <div class="modal-section">
+          <h4>Key Outcomes</h4>
+          <ul id="modalOutcomes"></ul>
+        </div>
+        <div class="modal-section">
+          <h4>Roles / Focus</h4>
+          <div class="pill-row" id="modalTags"></div>
+        </div>
+        <div class="modal-actions">
+          <a href="#contact" class="btn btn-primary" id="modalInquireBtn">
+            <i data-lucide="message-circle"></i>
+            <span>Discuss Similar Project</span>
+          </a>
+          <button type="button" class="btn btn-secondary" id="modalDoneBtn">Close</button>
+        </div>
       </div>
     </div>
   </div>
+
+  <!-- Bundled Graphics & Animation Libraries (local vendor/) -->
+  <script src="vendor/lucide.min.js"></script>
+  <script src="vendor/chart.umd.min.js"></script>
+  <script src="vendor/gsap.min.js"></script>
+  <script src="vendor/ScrollTrigger.min.js"></script>
+  <script src="vendor/vanilla-tilt.min.js"></script>
+  <script src="vendor/tsparticles.slim.bundle.min.js"></script>
 
   <script src="data.js"></script>
   <script src="app.js"></script>
