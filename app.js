@@ -2,17 +2,32 @@
   const data = window.JHAWAN_DATA;
   if (!data) return;
 
-  // Populate hero & brand
+  // Brand & Hero
   document.getElementById("brandName").textContent = data.brandName;
   document.getElementById("heroEyebrow").textContent = data.hero.eyebrow;
   document.getElementById("heroTitle").innerHTML = data.hero.titleHtml;
   document.getElementById("heroLead").textContent = data.hero.lead;
   document.getElementById("heroCoreCount").textContent = data.team.length;
   document.getElementById("heroFocus").textContent = data.hero.focus;
-  document.getElementById("heroAvailability").textContent = data.hero.availability;
+  document.getElementById("heroAvailability").textContent = `${data.gallery.length} Photos`;
   document.getElementById("footerYear").textContent = new Date().getFullYear();
 
-  // Populate stats
+  function refreshIcons() {
+    if (typeof window.lucide !== "undefined") window.lucide.createIcons();
+  }
+
+  function applyTilt(selector) {
+    if (typeof window.VanillaTilt !== "undefined") {
+      window.VanillaTilt.init(document.querySelectorAll(selector), {
+        max: 7,
+        speed: 380,
+        glare: true,
+        "max-glare": 0.16
+      });
+    }
+  }
+
+  // Stats
   const statsGrid = document.getElementById("statsGrid");
   statsGrid.innerHTML = data.stats
     .map(
@@ -25,18 +40,16 @@
     )
     .join("");
 
-  // Populate about
+  // About
   document.getElementById("aboutIntro").textContent = data.about.intro;
   document.getElementById("aboutStory1").textContent = data.about.story1;
   document.getElementById("aboutStory2").textContent = data.about.story2;
-  document.getElementById("aboutVision").textContent = data.about.vision;
-  document.getElementById("aboutMission").textContent = data.about.mission;
   document.getElementById("aboutPromise").textContent = data.about.promise;
   document.getElementById("valuesList").innerHTML = data.about.values
-    .map((v) => `<span class="pill"><i data-lucide="check" style="width:13px;height:13px;color:#34d399"></i>${v}</span>`)
+    .map((v) => `<span class="pill"><i data-lucide="check" style="width:13px;height:13px;color:#a8ff00"></i>${v}</span>`)
     .join("");
 
-  // Populate milestones
+  // Milestones
   document.getElementById("timelineList").innerHTML = data.milestones
     .map(
       (m) => `
@@ -51,37 +64,18 @@
     )
     .join("");
 
-  // Populate projects & filters
-  const categories = ["All", ...new Set(data.projects.map((p) => p.category))];
-  const filtersEl = document.getElementById("projectFilters");
+  // Projects
+  const projCats = ["All", ...new Set(data.projects.map((p) => p.category))];
+  const projFiltersEl = document.getElementById("projectFilters");
   const projectsGrid = document.getElementById("projectsGrid");
-  let activeFilter = "All";
-
-  function applyTilt(selector) {
-    if (typeof window.VanillaTilt !== "undefined") {
-      window.VanillaTilt.init(document.querySelectorAll(selector), {
-        max: 7,
-        speed: 380,
-        glare: true,
-        "max-glare": 0.16
-      });
-    }
-  }
-
-  function refreshIcons() {
-    if (typeof window.lucide !== "undefined") {
-      window.lucide.createIcons();
-    }
-  }
 
   function renderProjects(filter) {
     const list = filter === "All" ? data.projects : data.projects.filter((p) => p.category === filter);
     projectsGrid.innerHTML = list
-      .map((p) => {
-        const bgStyle = p.image ? `style="background-image:url('${p.image}')"` : "";
-        return `
+      .map(
+        (p) => `
         <button type="button" class="project-card" data-project-id="${p.id}">
-          <div class="project-banner" data-tone="${p.tone || "gold"}" ${bgStyle}>
+          <div class="project-banner" style="background-image:url('${p.image}')">
             <div class="project-banner-top">
               <span class="project-cat">${p.category}</span>
               <span class="project-year">${p.year}</span>
@@ -92,47 +86,79 @@
             <h3>${p.title}</h3>
             <p>${p.summary}</p>
             <div class="project-footer">
-              <div class="project-progress-mini" title="${p.progress}% complete">
-                <span style="width:${p.progress}%"></span>
-              </div>
-              <span class="project-link">View details <i data-lucide="arrow-up-right"></i></span>
+              <div class="project-progress-mini"><span style="width:${p.progress}%"></span></div>
+              <span class="project-link">Details <i data-lucide="arrow-up-right"></i></span>
             </div>
           </div>
-        </button>`;
-      })
+        </button>`
+      )
       .join("");
 
     projectsGrid.querySelectorAll(".project-card").forEach((card) => {
-      card.addEventListener("click", () => openModal(card.dataset.projectId));
+      card.addEventListener("click", () => openProjectModal(card.dataset.projectId));
     });
     refreshIcons();
     applyTilt(".project-card");
   }
 
-  filtersEl.innerHTML = categories
+  projFiltersEl.innerHTML = projCats
     .map(
       (cat) =>
-        `<button type="button" class="filter-btn ${cat === "All" ? "active" : ""}" role="tab" aria-selected="${
-          cat === "All"
-        }" data-cat="${cat}">${cat}</button>`
+        `<button type="button" class="filter-btn ${cat === "All" ? "active" : ""}" data-cat="${cat}">${cat}</button>`
     )
     .join("");
 
-  filtersEl.querySelectorAll(".filter-btn").forEach((btn) => {
+  projFiltersEl.querySelectorAll(".filter-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
-      activeFilter = btn.dataset.cat;
-      filtersEl.querySelectorAll(".filter-btn").forEach((b) => {
-        const isActive = b.dataset.cat === activeFilter;
-        b.classList.toggle("active", isActive);
-        b.setAttribute("aria-selected", String(isActive));
-      });
-      renderProjects(activeFilter);
+      projFiltersEl.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderProjects(btn.dataset.cat);
     });
   });
+  renderProjects("All");
 
-  renderProjects(activeFilter);
+  // Photo Archive Gallery + Lightbox
+  const galCats = ["All", ...new Set(data.gallery.map((g) => g.cat))];
+  const galFiltersEl = document.getElementById("galleryFilters");
+  const galleryGrid = document.getElementById("galleryGrid");
+  let visibleGallery = [...data.gallery];
+  let currentLightboxIdx = 0;
 
-  // Populate offerings
+  function renderGallery(filter) {
+    visibleGallery = filter === "All" ? [...data.gallery] : data.gallery.filter((g) => g.cat === filter);
+    galleryGrid.innerHTML = visibleGallery
+      .map(
+        (g, idx) => `
+        <button type="button" class="gallery-item" data-gidx="${idx}">
+          <img src="${g.src}" alt="${g.title}" loading="lazy" />
+          <div class="gallery-overlay">
+            <span>${g.cat}</span>
+            <strong>${g.title}</strong>
+          </div>
+        </button>`
+      )
+      .join("");
+
+    galleryGrid.querySelectorAll(".gallery-item").forEach((btn) => {
+      btn.addEventListener("click", () => openLightbox(Number(btn.dataset.gidx)));
+    });
+  }
+
+  galFiltersEl.innerHTML = galCats
+    .map(
+      (cat) =>
+        `<button type="button" class="filter-btn ${cat === "All" ? "active" : ""}" data-cat="${cat}">${cat}</button>`
+    )
+    .join("");
+
+  galFiltersEl.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      galFiltersEl.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
+      renderGallery(btn.dataset.cat);
+    });
+  });
+  renderGallery("All");
+
+  // Offerings
   document.getElementById("offeringsGrid").innerHTML = data.offerings
     .map(
       (o) => `
@@ -147,25 +173,25 @@
     )
     .join("");
 
-  // Populate team
+  // Team with real founder photos
   document.getElementById("teamGrid").innerHTML = data.team
     .map(
-      (member) => `
+      (m) => `
       <article class="card team-card gs-reveal">
-        <div class="avatar-ring">
-          <div class="avatar">${member.initials}</div>
+        <div class="avatar-ring" data-jersey="${m.jersey}">
+          <img src="${m.photo}" alt="${m.name}" class="avatar-photo" />
         </div>
-        <h3>${member.name}</h3>
-        <span class="team-role">${member.role}</span>
-        <p>${member.bio}</p>
+        <h3>${m.name}</h3>
+        <span class="team-role">${m.role}</span>
+        <p>${m.bio}</p>
         <div class="team-tags">
-          ${(member.tags || []).map((t) => `<span class="pill">${t}</span>`).join("")}
+          ${(m.tags || []).map((t) => `<span class="pill">${t}</span>`).join("")}
         </div>
       </article>`
     )
     .join("");
 
-  // Populate contact cards with copy button
+  // Contact cards
   document.getElementById("contactCards").innerHTML = data.contact
     .map(
       (c, i) => `
@@ -196,36 +222,19 @@
           refreshIcons();
         }, 1600);
       } catch {
-        // Clipboard unavailable in restricted contexts
+        // ignore clipboard failure
       }
     });
   });
 
-  // Render all Lucide icons initially
   refreshIcons();
 
-  // Apply 3D tilt to offering cards
-  applyTilt(".offering-card");
-
-  // Modal logic
-  const modal = document.getElementById("projectModal");
-  const modalClose = document.getElementById("modalClose");
-  const modalDoneBtn = document.getElementById("modalDoneBtn");
-  const modalInquireBtn = document.getElementById("modalInquireBtn");
-
-  function openModal(projectId) {
+  // Project Detail Modal
+  const projectModal = document.getElementById("projectModal");
+  function openProjectModal(projectId) {
     const p = data.projects.find((item) => item.id === projectId);
     if (!p) return;
-    const banner = document.getElementById("modalBanner");
-    if (p.image) {
-      banner.style.backgroundImage = `url('${p.image}')`;
-    } else if (p.tone === "emerald") {
-      banner.style.backgroundImage =
-        "radial-gradient(circle at 20% 20%, rgba(52,211,153,0.6), transparent 60%), linear-gradient(135deg,#0b1e20,#0d1629)";
-    } else {
-      banner.style.backgroundImage =
-        "radial-gradient(circle at 25% 20%, rgba(167,139,250,0.6), transparent 60%), linear-gradient(135deg,#1b1330,#0e1424)";
-    }
+    document.getElementById("modalBanner").style.backgroundImage = `url('${p.image}')`;
     document.getElementById("modalCategory").textContent = p.category;
     document.getElementById("modalTitle").textContent = p.title;
     document.getElementById("modalMeta").textContent = `${p.status} · ${p.year}`;
@@ -234,27 +243,66 @@
     document.getElementById("modalDesc").textContent = p.description;
     document.getElementById("modalOutcomes").innerHTML = p.outcomes.map((o) => `<li>${o}</li>`).join("");
     document.getElementById("modalTags").innerHTML = p.tags.map((t) => `<span class="pill">${t}</span>`).join("");
-    modal.hidden = false;
+    projectModal.hidden = false;
     document.body.style.overflow = "hidden";
     refreshIcons();
   }
-
-  function closeModal() {
-    modal.hidden = true;
+  function closeProjectModal() {
+    projectModal.hidden = true;
     document.body.style.overflow = "";
   }
-
-  modalClose.addEventListener("click", closeModal);
-  modalDoneBtn.addEventListener("click", closeModal);
-  modalInquireBtn.addEventListener("click", closeModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeModal();
+  document.getElementById("modalClose").addEventListener("click", closeProjectModal);
+  document.getElementById("modalDoneBtn").addEventListener("click", closeProjectModal);
+  document.getElementById("modalInquireBtn").addEventListener("click", closeProjectModal);
+  projectModal.addEventListener("click", (e) => {
+    if (e.target === projectModal) closeProjectModal();
   });
+
+  // Fullscreen Lightbox
+  const lightbox = document.getElementById("lightboxModal");
+  function updateLightbox() {
+    const item = visibleGallery[currentLightboxIdx];
+    if (!item) return;
+    document.getElementById("lightboxImg").src = item.src;
+    document.getElementById("lightboxImg").alt = item.title;
+    document.getElementById("lightboxCat").textContent = item.cat;
+    document.getElementById("lightboxCaption").textContent = item.title;
+    document.getElementById("lightboxCounter").textContent = `${currentLightboxIdx + 1} / ${visibleGallery.length}`;
+  }
+  function openLightbox(idx) {
+    currentLightboxIdx = idx;
+    updateLightbox();
+    lightbox.hidden = false;
+    document.body.style.overflow = "hidden";
+    refreshIcons();
+  }
+  function closeLightbox() {
+    lightbox.hidden = true;
+    document.body.style.overflow = "";
+  }
+  function stepLightbox(dir) {
+    currentLightboxIdx = (currentLightboxIdx + dir + visibleGallery.length) % visibleGallery.length;
+    updateLightbox();
+  }
+  document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+  document.getElementById("lightboxPrev").addEventListener("click", () => stepLightbox(-1));
+  document.getElementById("lightboxNext").addEventListener("click", () => stepLightbox(1));
+  lightbox.addEventListener("click", (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+
   document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) closeModal();
+    if (e.key === "Escape") {
+      if (!lightbox.hidden) closeLightbox();
+      if (!projectModal.hidden) closeProjectModal();
+    } else if (!lightbox.hidden && e.key === "ArrowRight") {
+      stepLightbox(1);
+    } else if (!lightbox.hidden && e.key === "ArrowLeft") {
+      stepLightbox(-1);
+    }
   });
 
-  // Mobile nav toggle
+  // Mobile nav
   const menuToggle = document.getElementById("menuToggle");
   const navLinks = document.getElementById("navLinks");
   menuToggle.addEventListener("click", () => {
@@ -268,12 +316,11 @@
     });
   });
 
-  // Scroll progress + header + active nav
+  // Scroll progress & active nav
   const siteHeader = document.getElementById("siteHeader");
   const scrollProgress = document.getElementById("scrollProgress");
   const sections = [...document.querySelectorAll("main section[id]")];
   const navItems = [...navLinks.querySelectorAll("a[href^='#']")];
-
   function onScroll() {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -291,28 +338,24 @@
   onScroll();
 
   // Animated counters
-  const animatedCounters = new WeakSet();
-  function animateCounter(el) {
-    if (animatedCounters.has(el)) return;
-    animatedCounters.add(el);
-    const target = Number(el.dataset.target) || 0;
-    const suffix = el.dataset.suffix || "";
-    const duration = 950;
-    const start = performance.now();
-    function step(now) {
-      const progress = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      el.textContent = `${Math.round(target * eased)}${suffix}`;
-      if (progress < 1) requestAnimationFrame(step);
-    }
-    requestAnimationFrame(step);
-  }
-
+  const animated = new WeakSet();
   const counterObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
-        entry.target.querySelectorAll(".stat-value").forEach(animateCounter);
+        entry.target.querySelectorAll(".stat-value").forEach((el) => {
+          if (animated.has(el)) return;
+          animated.add(el);
+          const target = Number(el.dataset.target) || 0;
+          const suffix = el.dataset.suffix || "";
+          const start = performance.now();
+          function step(now) {
+            const p = Math.min(1, (now - start) / 850);
+            el.textContent = `${Math.round(target * (1 - Math.pow(1 - p, 3)))}${suffix}`;
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
         counterObserver.unobserve(entry.target);
       });
     },
@@ -320,37 +363,25 @@
   );
   counterObserver.observe(statsGrid);
 
-  // GSAP Motion & ScrollTrigger Choreography
+  // GSAP Animations
   if (typeof window.gsap !== "undefined") {
-    gsap.from(".hero-anim", {
-      y: 26,
-      opacity: 0,
-      duration: 0.85,
-      stagger: 0.1,
-      ease: "power3.out",
-      clearProps: "transform"
-    });
-
+    gsap.from(".hero-anim", { y: 24, opacity: 0, duration: 0.78, stagger: 0.08, ease: "power3.out", clearProps: "transform" });
     if (typeof window.ScrollTrigger !== "undefined") {
       gsap.registerPlugin(ScrollTrigger);
       gsap.utils.toArray(".gs-reveal").forEach((el) => {
         gsap.from(el, {
-          y: 26,
+          y: 22,
           opacity: 0,
-          duration: 0.72,
+          duration: 0.65,
           ease: "power2.out",
           clearProps: "transform",
-          scrollTrigger: {
-            trigger: el,
-            start: "top 86%",
-            once: true
-          }
+          scrollTrigger: { trigger: el, start: "top 88%", once: true }
         });
       });
     }
   }
 
-  // Interactive tsParticles constellation behind Hero
+  // Neon Green & Electric Blue tsParticles
   if (typeof window.tsParticles !== "undefined") {
     tsParticles.load({
       id: "tsparticles",
@@ -359,52 +390,34 @@
         background: { color: "transparent" },
         fpsLimit: 60,
         interactivity: {
-          events: {
-            onHover: { enable: true, mode: "grab" },
-            resize: { enable: true }
-          },
-          modes: {
-            grab: { distance: 145, links: { opacity: 0.55 } }
-          }
+          events: { onHover: { enable: true, mode: "grab" }, resize: { enable: true } },
+          modes: { grab: { distance: 150, links: { opacity: 0.65 } } }
         },
         particles: {
-          color: { value: ["#f4be5e", "#34d399", "#38bdf8"] },
-          links: {
-            color: "#f4be5e",
-            distance: 135,
-            enable: true,
-            opacity: 0.2,
-            width: 1
-          },
-          move: {
-            enable: true,
-            speed: 0.9,
-            outModes: { default: "out" }
-          },
-          number: {
-            value: 52,
-            density: { enable: true, area: 900 }
-          },
-          opacity: { value: { min: 0.25, max: 0.7 } },
-          size: { value: { min: 1.5, max: 3.5 } }
+          color: { value: ["#a8ff00", "#2563ff", "#22d3ee"] },
+          links: { color: "#a8ff00", distance: 135, enable: true, opacity: 0.22, width: 1 },
+          move: { enable: true, speed: 1, outModes: { default: "out" } },
+          number: { value: 52, density: { enable: true, area: 900 } },
+          opacity: { value: { min: 0.3, max: 0.8 } },
+          size: { value: { min: 1.5, max: 3.8 } }
         },
         detectRetina: true
       }
     });
   }
 
-  // Interactive Chart.js Graphs
+  // Chart.js in Signature Neon Green + Electric Blue
   if (typeof window.Chart !== "undefined") {
-    Chart.defaults.color = "#a0abbe";
+    Chart.defaults.color = "#9eb0d4";
     Chart.defaults.font.family = "'Inter', system-ui, sans-serif";
 
     const growthCanvas = document.getElementById("growthChart");
     if (growthCanvas) {
       const ctx = growthCanvas.getContext("2d");
-      const gradient = ctx.createLinearGradient(0, 0, 0, 260);
-      gradient.addColorStop(0, "rgba(244, 190, 94, 0.45)");
-      gradient.addColorStop(0.55, "rgba(52, 211, 153, 0.16)");
-      gradient.addColorStop(1, "rgba(6, 8, 14, 0)");
+      const grad = ctx.createLinearGradient(0, 0, 0, 260);
+      grad.addColorStop(0, "rgba(168, 255, 0, 0.45)");
+      grad.addColorStop(0.55, "rgba(37, 99, 255, 0.22)");
+      grad.addColorStop(1, "rgba(4, 8, 20, 0)");
 
       new Chart(ctx, {
         type: "line",
@@ -414,26 +427,26 @@
             {
               label: "Jhawan Group Index",
               data: data.charts.growth.values,
-              borderColor: "#f4be5e",
-              backgroundColor: gradient,
+              borderColor: "#a8ff00",
+              backgroundColor: grad,
               borderWidth: 3,
               fill: true,
               tension: 0.42,
-              pointBackgroundColor: "#ffd686",
-              pointBorderColor: "#06080e",
+              pointBackgroundColor: "#c5ff4d",
+              pointBorderColor: "#040814",
               pointBorderWidth: 2,
               pointRadius: 5,
               pointHoverRadius: 8
             },
             {
-              label: "Planned Target",
+              label: "Target Path",
               data: data.charts.growth.targetValues,
-              borderColor: "#38bdf8",
+              borderColor: "#3b82ff",
               borderDash: [6, 5],
-              borderWidth: 2,
+              borderWidth: 2.5,
               fill: false,
               tension: 0.42,
-              pointRadius: 3,
+              pointRadius: 3.5,
               pointHoverRadius: 6
             }
           ]
@@ -443,25 +456,18 @@
           maintainAspectRatio: false,
           interaction: { mode: "index", intersect: false },
           plugins: {
-            legend: {
-              position: "bottom",
-              labels: { usePointStyle: true, padding: 16 }
-            },
+            legend: { position: "bottom", labels: { usePointStyle: true, padding: 16 } },
             tooltip: {
-              backgroundColor: "rgba(13, 18, 31, 0.95)",
-              borderColor: "rgba(244, 190, 94, 0.4)",
+              backgroundColor: "rgba(6, 12, 34, 0.96)",
+              borderColor: "#a8ff00",
               borderWidth: 1,
               padding: 12,
               cornerRadius: 10
             }
           },
           scales: {
-            x: { grid: { color: "rgba(255,255,255,0.05)" } },
-            y: {
-              beginAtZero: true,
-              max: 110,
-              grid: { color: "rgba(255,255,255,0.06)" }
-            }
+            x: { grid: { color: "rgba(59,130,246,0.12)" } },
+            y: { beginAtZero: true, max: 110, grid: { color: "rgba(59,130,246,0.14)" } }
           }
         }
       });
@@ -476,8 +482,8 @@
           datasets: [
             {
               data: data.charts.focus.values,
-              backgroundColor: ["#f4be5e", "#34d399", "#38bdf8", "#a78bfa"],
-              borderColor: "#0d121f",
+              backgroundColor: ["#a8ff00", "#2563ff", "#22d3ee", "#5cff78"],
+              borderColor: "#070d24",
               borderWidth: 4,
               hoverOffset: 10
             }
@@ -486,21 +492,16 @@
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          cutout: "66%",
+          cutout: "65%",
           plugins: {
-            legend: {
-              position: "bottom",
-              labels: { usePointStyle: true, padding: 14 }
-            },
+            legend: { position: "bottom", labels: { usePointStyle: true, padding: 14 } },
             tooltip: {
-              backgroundColor: "rgba(13, 18, 31, 0.95)",
-              borderColor: "rgba(56, 189, 248, 0.4)",
+              backgroundColor: "rgba(6, 12, 34, 0.96)",
+              borderColor: "#2563ff",
               borderWidth: 1,
               padding: 12,
               cornerRadius: 10,
-              callbacks: {
-                label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%`
-              }
+              callbacks: { label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%` }
             }
           }
         }
@@ -508,7 +509,7 @@
     }
   }
 
-  // Contact form handler
+  // Contact form
   const form = document.getElementById("contactForm");
   const formNote = document.getElementById("formNote");
   form.addEventListener("submit", (e) => {
@@ -517,15 +518,13 @@
     const contact = form.contact.value.trim();
     const topic = form.topic.value;
     const message = form.message.value.trim();
-
     if (!name || !contact || !message) {
       formNote.className = "form-note error";
       formNote.textContent = "Please fill in your name, contact info, and message.";
       return;
     }
-
     formNote.className = "form-note";
-    formNote.textContent = `Thanks, ${name}! Your "${topic}" inquiry is ready. Connect Formspree or WhatsApp to receive live submissions.`;
+    formNote.textContent = `Thanks, ${name}! Your "${topic}" message for Jhawan Group is ready. Connect Formspree or WhatsApp to receive live alerts.`;
     form.reset();
   });
 })();
