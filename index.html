@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jhawan Group — Vision, Personal Projects &amp; Offerings</title>
-  <meta name="description" content="Official personal group website for Jhawan Group — showcasing our story, growth charts, personal projects, team, and what we offer." />
+  <title>Jhawan Group — We can all be Jhawans</title>
+  <meta name="description" content="Official personal website for Jhawan Group (Kardar Jhawan, Yousif Jhawan, Ali Jhawan) — featuring JMC (Jhawan Motor Company), Jhawan Phone, team jerseys, growth charts, and our full photo archive." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f4be5e'/%3E%3Cstop offset='100%25' stop-color='%2334d399'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='%2306080e'/%3E%3Cpath d='M20 18h10v20c0 5-3.5 8-8.5 8H17v-6h3.5c1.8 0 2.5-1 2.5-2.8V18Zm14 0h13v6h-7v6h6v6h-6v4h7v6H34V18Z' fill='url(%23g)'/%3E%3C/svg%3E" />
+  <link rel="icon" type="image/jpeg" href="assets/photos/logo.jpg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -21,20 +21,10 @@
   <header class="site-header" id="siteHeader">
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="Jhawan Group Home">
-        <svg class="brand-mark" viewBox="0 0 40 40" width="40" height="40" fill="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="jgGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stop-color="#f6cc7a" />
-              <stop offset="55%" stop-color="#34d399" />
-              <stop offset="100%" stop-color="#38bdf8" />
-            </linearGradient>
-          </defs>
-          <rect width="40" height="40" rx="11" fill="rgba(244,190,94,0.12)" stroke="url(#jgGrad)" stroke-width="1.3" />
-          <path d="M12.5 11.5h5v11.8c0 3.2-2.1 5.2-5.4 5.2H10v-3.6h1.6c1.2 0 1.9-.7 1.9-2V11.5Zm8.5 0h9v3.6h-5.2v3.3h4.6v3.4h-4.6v3.1h5.4v3.6H21V11.5Z" fill="url(#jgGrad)" />
-        </svg>
+        <img src="assets/photos/logo.jpg" alt="Jhawan Group logo" class="brand-logo" width="42" height="42" />
         <span class="brand-text">
           <span class="brand-title" id="brandName">Jhawan Group</span>
-          <span class="brand-sub">Personal Collective</span>
+          <span class="brand-sub">We can all be Jhawans</span>
         </span>
       </a>
 
@@ -42,11 +32,12 @@
         <a href="#about"><i data-lucide="compass"></i>About</a>
         <a href="#success"><i data-lucide="trending-up"></i>Success</a>
         <a href="#projects"><i data-lucide="layers"></i>Projects</a>
+        <a href="#gallery"><i data-lucide="images"></i>Gallery</a>
         <a href="#offerings"><i data-lucide="sparkles"></i>Offerings</a>
         <a href="#team"><i data-lucide="users"></i>Team</a>
         <a href="#contact" class="nav-cta">
           <i data-lucide="send"></i>
-          <span>Work With Us</span>
+          <span>Contact</span>
         </a>
       </nav>
 
@@ -59,7 +50,7 @@
   </header>
 
   <main>
-    <!-- Hero with interactive particles & custom abstract art -->
+    <!-- Hero with official Jhawan Group logo, electric blue + neon green theme & particles -->
     <section id="home" class="hero">
       <div class="hero-art-layer" aria-hidden="true"></div>
       <div id="tsparticles" aria-hidden="true"></div>
@@ -69,62 +60,51 @@
         <div class="hero-content">
           <span class="eyebrow hero-anim">
             <span class="dot"></span>
-            <span id="heroEyebrow">Independent Personal Group</span>
+            <span id="heroEyebrow">We can all be Jhawans</span>
           </span>
-          <h1 id="heroTitle" class="hero-anim">Building bold ideas together as <span class="grad-text">Jhawan Group</span>.</h1>
-          <p class="hero-lead hero-anim" id="heroLead">
-            A vibrant personal group driven by ambition, hands-on execution, and real results — turning bold concepts into standout personal projects and reliable solutions.
-          </p>
+          <h1 id="heroTitle" class="hero-anim">Welcome to <span class="grad-text">Jhawan Group</span>.</h1>
+          <p class="hero-lead hero-anim" id="heroLead"></p>
           <div class="hero-actions hero-anim">
-            <a href="#projects" class="btn btn-primary">
+            <a href="#gallery" class="btn btn-primary">
+              <i data-lucide="images"></i>
+              <span>View Our Photos</span>
+            </a>
+            <a href="#projects" class="btn btn-secondary">
               <i data-lucide="rocket"></i>
               <span>Explore Projects</span>
-            </a>
-            <a href="#success" class="btn btn-secondary">
-              <i data-lucide="bar-chart-3"></i>
-              <span>See Our Growth</span>
             </a>
           </div>
           <div class="hero-meta hero-anim">
             <div class="hero-meta-item">
               <strong id="heroCoreCount">3</strong>
-              <span>Core Members</span>
+              <span>Core Founders</span>
             </div>
             <div class="divider"></div>
             <div class="hero-meta-item">
-              <strong id="heroFocus">Projects &amp; Growth</strong>
-              <span>Primary Focus</span>
+              <strong id="heroFocus">JMC &amp; Ventures</strong>
+              <span>Divisions</span>
             </div>
             <div class="divider"></div>
             <div class="hero-meta-item">
-              <strong id="heroAvailability">Open</strong>
-              <span>For Collaborations</span>
+              <strong id="heroAvailability">21+</strong>
+              <span>Archive Photos</span>
             </div>
           </div>
         </div>
 
         <div class="hero-visual hero-anim">
-          <div class="monogram-card" data-tilt data-tilt-max="10" data-tilt-speed="400" data-tilt-glare data-tilt-max-glare="0.22">
+          <div class="monogram-card" data-tilt data-tilt-max="11" data-tilt-speed="380" data-tilt-glare data-tilt-max-glare="0.24">
             <div class="monogram-glow"></div>
             <div class="monogram-ring"></div>
             <div class="monogram-ring ring-2"></div>
-            <div class="monogram-ring ring-3"></div>
-            <div class="monogram-center">
-              <span class="monogram-initials">JG</span>
-              <span class="monogram-caption">Jhawan Group</span>
-              <span class="monogram-note">J &middot; H &middot; A &middot; W &middot; A &middot; N</span>
-            </div>
+            <img src="assets/photos/logo.jpg" alt="Official Jhawan Group Emblem" class="hero-logo-img" />
             <div class="floating-pill pill-top">
-              <i data-lucide="shield-check" class="pill-icon emerald"></i>
-              <span>Verified Execution</span>
-            </div>
-            <div class="floating-pill pill-right">
-              <i data-lucide="zap" class="pill-icon cyan"></i>
-              <span>Fast Delivery</span>
+              <img src="assets/photos/jmc-logo.jpg" alt="JMC logo" class="pill-mini-logo" />
+              <span>JMC Official</span>
             </div>
             <div class="floating-pill pill-bottom">
-              <i data-lucide="award" class="pill-icon gold-ico"></i>
-              <span>Personal Projects</span>
+              <i data-lucide="zap" class="pill-icon lime-ico"></i>
+              <span>We can all be Jhawans</span>
             </div>
           </div>
         </div>
@@ -138,20 +118,23 @@
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About & Official Logos -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-head gs-reveal">
           <span class="section-tag"><i data-lucide="compass"></i> About Us</span>
-          <h2>Who we are and what drives <span class="grad-text">Jhawan Group</span></h2>
+          <h2>Who we are — <span class="grad-text">Jhawan Group &amp; JMC</span></h2>
           <p id="aboutIntro"></p>
         </div>
 
         <div class="about-grid">
           <div class="about-story card card-glow gs-reveal">
+            <div class="squad-banner-wrap">
+              <img src="assets/photos/squad-jerseys-front.jpg" alt="Kardar Jhawan, Yousif Jhawan, and Ali Jhawan wearing official Jhawan Group jerseys" class="squad-banner-img" />
+            </div>
             <div class="card-header-inline">
-              <span class="mini-icon gold-bg"><i data-lucide="flame"></i></span>
-              <h3>Our Story</h3>
+              <span class="mini-icon lime-bg"><i data-lucide="flame"></i></span>
+              <h3>Our Story &amp; Brotherhood</h3>
             </div>
             <p id="aboutStory1"></p>
             <p id="aboutStory2"></p>
@@ -159,24 +142,24 @@
           </div>
 
           <div class="about-highlights">
-            <div class="highlight-box card gs-reveal">
-              <div class="icon-badge gold-bg"><i data-lucide="eye"></i></div>
+            <div class="highlight-box card brand-showcase gs-reveal">
+              <img src="assets/photos/logo.jpg" alt="Jhawan Group logo" class="showcase-logo" />
               <div>
-                <h4>Vision</h4>
-                <p id="aboutVision"></p>
+                <h4>Jhawan Group Emblem</h4>
+                <p>Built in signature electric blue and neon green — carrying the motto <strong>“We can all be Jhawans.”</strong></p>
+              </div>
+            </div>
+            <div class="highlight-box card brand-showcase gs-reveal">
+              <img src="assets/photos/jmc-logo.jpg" alt="Jhawan Motor Company JMC logo" class="showcase-logo jmc-logo-box" />
+              <div>
+                <h4>JMC — Jhawan Motor Company</h4>
+                <p>Our iconic automotive wing — home to custom builds, the LOZ 9888 bumper project, and motor culture.</p>
               </div>
             </div>
             <div class="highlight-box card gs-reveal">
-              <div class="icon-badge emerald-bg"><i data-lucide="target"></i></div>
+              <div class="icon-badge blue-bg"><i data-lucide="handshake"></i></div>
               <div>
-                <h4>Mission</h4>
-                <p id="aboutMission"></p>
-              </div>
-            </div>
-            <div class="highlight-box card gs-reveal">
-              <div class="icon-badge cyan-bg"><i data-lucide="handshake"></i></div>
-              <div>
-                <h4>Promise</h4>
+                <h4>Our Promise</h4>
                 <p id="aboutPromise"></p>
               </div>
             </div>
@@ -190,21 +173,18 @@
       <div class="container">
         <div class="section-head gs-reveal">
           <span class="section-tag"><i data-lucide="trending-up"></i> Success &amp; Visual Analytics</span>
-          <h2>Interactive view of our <span class="grad-text">momentum &amp; growth</span></h2>
-          <p>
-            Explore how Jhawan Group scales across personal initiatives, collaborations, and completed milestones. Update all chart numbers anytime in <code>data.js</code>.
-          </p>
+          <h2>Tracking our <span class="grad-text">growth &amp; milestones</span></h2>
+          <p>Interactive charts powered by Chart.js in signature Jhawan neon green &amp; electric blue. Update metrics anytime in <code>data.js</code>.</p>
         </div>
 
-        <!-- Interactive Chart.js Analytics Row -->
         <div class="charts-grid">
           <div class="card chart-card gs-reveal">
             <div class="chart-head">
               <div>
-                <h3>Growth &amp; Impact Index</h3>
-                <p>Cumulative project momentum across quarters</p>
+                <h3>Momentum &amp; Growth Index</h3>
+                <p>From early HQ sessions to custom merch &amp; digital launches</p>
               </div>
-              <span class="chart-badge"><i data-lucide="activity"></i> Live Chart</span>
+              <span class="chart-badge"><i data-lucide="activity"></i> Interactive</span>
             </div>
             <div class="chart-wrap">
               <canvas id="growthChart" aria-label="Jhawan Group growth trajectory chart"></canvas>
@@ -214,10 +194,10 @@
           <div class="card chart-card gs-reveal">
             <div class="chart-head">
               <div>
-                <h3>Focus Distribution</h3>
-                <p>How we invest effort across pillars</p>
+                <h3>Group Focus Breakdown</h3>
+                <p>Effort across JMC, Phone, Merch &amp; Squad</p>
               </div>
-              <span class="chart-badge badge-cyan"><i data-lucide="pie-chart"></i> Interactive</span>
+              <span class="chart-badge badge-blue"><i data-lucide="pie-chart"></i> Live Data</span>
             </div>
             <div class="chart-wrap chart-wrap-donut">
               <canvas id="focusChart" aria-label="Jhawan Group focus breakdown chart"></canvas>
@@ -225,7 +205,6 @@
           </div>
         </div>
 
-        <!-- Visual Milestones Timeline -->
         <div class="timeline" id="timelineList"></div>
       </div>
     </section>
@@ -236,8 +215,8 @@
         <div class="section-head section-head-row gs-reveal">
           <div>
             <span class="section-tag"><i data-lucide="layers"></i> Personal Projects</span>
-            <h2>Selected work built by <span class="grad-text">Jhawan Group</span></h2>
-            <p>Hover for 3D depth, filter by pillar, and click any card for the full breakdown and outcomes.</p>
+            <h2>Signature work by <span class="grad-text">Jhawan Group</span></h2>
+            <p>Featuring JMC (Jhawan Motor Company), Jhawan Phone, official custom jerseys, and squad productions.</p>
           </div>
           <div class="filter-bar" id="projectFilters" role="tablist" aria-label="Filter projects"></div>
         </div>
@@ -246,26 +225,42 @@
       </div>
     </section>
 
+    <!-- Full Real Photo Archive / Gallery -->
+    <section id="gallery" class="section section-alt">
+      <div class="container">
+        <div class="section-head section-head-row gs-reveal">
+          <div>
+            <span class="section-tag"><i data-lucide="images"></i> Photo Archive</span>
+            <h2>Real moments from <span class="grad-text">our folder</span></h2>
+            <p>All 21 curated photos — logos, JMC bumper builds, official team jerseys, and iconic memories. Click any photo to open fullscreen.</p>
+          </div>
+          <div class="filter-bar" id="galleryFilters" role="tablist" aria-label="Filter gallery photos"></div>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
     <!-- What We Offer -->
-    <section id="offerings" class="section section-alt">
+    <section id="offerings" class="section">
       <div class="container">
         <div class="section-head gs-reveal">
           <span class="section-tag"><i data-lucide="sparkles"></i> What We Offer</span>
-          <h2>High-impact ways we can <span class="grad-text">work together</span></h2>
-          <p>Vibrant, structured capabilities tailored to your goals — ready to customize in <code>data.js</code>.</p>
+          <h2>What <span class="grad-text">Jhawan Group</span> brings to the table</h2>
+          <p>Real execution, creative branding, automotive passion, and unstoppable teamwork.</p>
         </div>
 
         <div class="offerings-grid" id="offeringsGrid"></div>
       </div>
     </section>
 
-    <!-- Team -->
-    <section id="team" class="section">
+    <!-- Core Founders Team -->
+    <section id="team" class="section section-alt">
       <div class="container">
         <div class="section-head gs-reveal">
-          <span class="section-tag"><i data-lucide="users"></i> Core Members</span>
-          <h2>Meet the people behind <span class="grad-text">Jhawan Group</span></h2>
-          <p>Three driven partners working as one cohesive unit — combining vision, strategy, and execution.</p>
+          <span class="section-tag"><i data-lucide="users"></i> Core Founders</span>
+          <h2>The legends behind <span class="grad-text">Jhawan Group</span></h2>
+          <p>Kardar Jhawan, Yousif Jhawan &amp; Ali Jhawan — wearing the official blue, red, and black colors.</p>
         </div>
 
         <div class="team-grid" id="teamGrid"></div>
@@ -273,42 +268,42 @@
     </section>
 
     <!-- Contact -->
-    <section id="contact" class="section section-alt">
+    <section id="contact" class="section">
       <div class="container contact-grid">
         <div class="contact-info gs-reveal">
           <span class="section-tag"><i data-lucide="message-square"></i> Get In Touch</span>
-          <h2>Ready to build with <span class="grad-text">Jhawan Group</span>?</h2>
+          <h2>Connect with <span class="grad-text">Jhawan Group</span></h2>
           <p>
-            Reach out for partnerships, project ideas, or any service we offer. Click the copy icon next to any contact detail for quick access.
+            Reach out for collaborations, JMC builds, custom projects, or just to join the Jhawan spirit.
           </p>
           <div class="contact-cards" id="contactCards"></div>
         </div>
 
         <form class="contact-form card card-glow gs-reveal" id="contactForm" novalidate>
           <div class="card-header-inline">
-            <span class="mini-icon emerald-bg"><i data-lucide="send"></i></span>
+            <span class="mini-icon lime-bg"><i data-lucide="send"></i></span>
             <h3>Send an Inquiry</h3>
           </div>
           <div class="field-row">
             <label for="senderName">Your Name</label>
-            <input type="text" id="senderName" name="name" placeholder="e.g. Ali Hassan" required />
+            <input type="text" id="senderName" name="name" placeholder="e.g. Hamza Khan" required />
           </div>
           <div class="field-row">
             <label for="senderEmail">Email or Phone</label>
             <input type="text" id="senderEmail" name="contact" placeholder="you@example.com or +92 ..." required />
           </div>
           <div class="field-row">
-            <label for="senderTopic">Topic / Offering</label>
+            <label for="senderTopic">Topic</label>
             <select id="senderTopic" name="topic">
               <option value="General Inquiry">General Inquiry</option>
-              <option value="Project Collaboration">Project Collaboration</option>
-              <option value="Service Request">Service Request</option>
-              <option value="Partnership">Partnership</option>
+              <option value="JMC / Motor Project">JMC / Motor Project</option>
+              <option value="Collaboration">Collaboration</option>
+              <option value="Jhawan Merch / Phone">Jhawan Merch / Phone</option>
             </select>
           </div>
           <div class="field-row">
             <label for="senderMessage">Message</label>
-            <textarea id="senderMessage" name="message" rows="4" placeholder="Tell us about your idea, goal, or project..." required></textarea>
+            <textarea id="senderMessage" name="message" rows="4" placeholder="Tell us about your idea or project..." required></textarea>
           </div>
           <button type="submit" class="btn btn-primary btn-block">
             <i data-lucide="arrow-right-circle"></i>
@@ -323,12 +318,16 @@
   <!-- Footer -->
   <footer class="site-footer">
     <div class="container footer-inner">
-      <p>&copy; <span id="footerYear"></span> <strong>Jhawan Group</strong> &middot; Built for bold personal ventures.</p>
+      <div class="footer-brand">
+        <img src="assets/photos/logo.jpg" alt="Jhawan Group logo" width="28" height="28" />
+        <p>&copy; <span id="footerYear"></span> <strong>Jhawan Group</strong> &middot; We can all be Jhawans.</p>
+      </div>
       <div class="footer-links">
         <a href="#about">About</a>
         <a href="#success">Success</a>
         <a href="#projects">Projects</a>
-        <a href="#offerings">Offerings</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#team">Team</a>
         <a href="#contact">Contact</a>
       </div>
     </div>
@@ -356,17 +355,17 @@
         </div>
         <p class="modal-desc" id="modalDesc"></p>
         <div class="modal-section">
-          <h4>Key Outcomes</h4>
+          <h4>Key Highlights</h4>
           <ul id="modalOutcomes"></ul>
         </div>
         <div class="modal-section">
-          <h4>Roles / Focus</h4>
+          <h4>Tags</h4>
           <div class="pill-row" id="modalTags"></div>
         </div>
         <div class="modal-actions">
           <a href="#contact" class="btn btn-primary" id="modalInquireBtn">
             <i data-lucide="message-circle"></i>
-            <span>Discuss Similar Project</span>
+            <span>Discuss This Project</span>
           </a>
           <button type="button" class="btn btn-secondary" id="modalDoneBtn">Close</button>
         </div>
@@ -374,7 +373,28 @@
     </div>
   </div>
 
-  <!-- Bundled Graphics & Animation Libraries (local vendor/) -->
+  <!-- Fullscreen Photo Lightbox -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <button class="modal-close lightbox-close" id="lightboxClose" type="button" aria-label="Close photo">
+      <i data-lucide="x"></i>
+    </button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Previous photo">
+      <i data-lucide="chevron-left"></i>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption>
+        <span class="lightbox-cat" id="lightboxCat"></span>
+        <strong id="lightboxCaption"></strong>
+        <small id="lightboxCounter"></small>
+      </figcaption>
+    </figure>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Next photo">
+      <i data-lucide="chevron-right"></i>
+    </button>
+  </div>
+
+  <!-- Bundled Graphics Libraries -->
   <script src="vendor/lucide.min.js"></script>
   <script src="vendor/chart.umd.min.js"></script>
   <script src="vendor/gsap.min.js"></script>
