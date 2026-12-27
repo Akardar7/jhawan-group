@@ -3,7 +3,7 @@
 Official personal group website for **Jhawan Group** (`J-H-A-W-A-N`) — featuring vibrant custom artwork, interactive growth charts, animated particle visuals, 3D tilt cards, milestones, personal projects, core offerings, team, and contact form.
 
 ## Live Site
-Hosted on GitHub Pages: `https://yousafsohail2335-tech.github.io/jhawan-group/`
+Hosted on GitHub Pages: `https://yousafsohail2335-tech.github.io/JhwanGroup/`
 
 ## Bundled Graphics Libraries (`vendor/`)
 - **Chart.js** (`chart.umd.min.js`) — Interactive growth & focus charts
