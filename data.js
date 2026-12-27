@@ -250,7 +250,7 @@ window.JHAWAN_DATA = {
 
   contact: [
     { label: "Instagram", value: "@jhwangroup", icon: "instagram", tone: "lime-bg" },
-    { label: "GitHub Repository", value: "yousafsohail2335-tech/JhwanGroup", icon: "github", tone: "blue-bg" },
+    { label: "GitHub Repository", value: "Akardar7/jhawan-group", icon: "github", tone: "blue-bg" },
     { label: "Email / WhatsApp", value: "Add your contact in data.js", icon: "mail", tone: "cyan-bg" }
   ]
 };
