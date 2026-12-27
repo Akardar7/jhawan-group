@@ -1,237 +1,256 @@
 /**
- * Central content file for the Jhawan Group website (J-H-A-W-A-N).
- * Update names, projects, milestones, chart values, offerings, and contact info here.
+ * Official content & photo archive for Jhawan Group (J-H-A-W-A-N).
+ * Theme: Signature Electric Blue & Neon Green — "We can all be Jhawans."
  */
 window.JHAWAN_DATA = {
   brandName: "Jhawan Group",
   hero: {
-    eyebrow: "Independent Personal Group",
-    titleHtml: 'Building bold ideas together as <span class="grad-text">Jhawan Group</span>.',
+    eyebrow: "We can all be Jhawans",
+    titleHtml: 'Welcome to <span class="grad-text">Jhawan Group</span>.',
     lead:
-      "A vibrant personal group built by three driven partners — showcasing our story, growth analytics, personal projects we have delivered, and what we offer.",
-    focus: "Projects & Growth",
-    availability: "Open"
+      "Home of Kardar Jhawan, Yousif Jhawan & Ali Jhawan — featuring JMC (Jhawan Motor Company), Jhawan Phone, official custom jerseys, and our iconic squad archive.",
+    focus: "JMC & Ventures",
+    availability: "21 Photos"
   },
 
   stats: [
-    { value: 3, suffix: "", label: "Core Partners", icon: "users", tone: "gold-bg" },
-    { value: 6, suffix: "+", label: "Personal Projects (Editable)", icon: "folder-kanban", tone: "emerald-bg" },
-    { value: 100, suffix: "%", label: "Hands-On Commitment", icon: "shield-check", tone: "cyan-bg" },
-    { value: 24, suffix: "/7", label: "Team Collaboration", icon: "zap", tone: "violet-bg" }
+    { value: 3, suffix: "", label: "Founding Jhawans", icon: "users", tone: "lime-bg" },
+    { value: 2, suffix: "", label: "Official Logos (JG & JMC)", icon: "shield", tone: "blue-bg" },
+    { value: 4, suffix: "+", label: "Signature Projects", icon: "rocket", tone: "cyan-bg" },
+    { value: 21, suffix: "", label: "Archive Photos", icon: "images", tone: "lime-bg" }
   ],
 
   charts: {
     growth: {
-      labels: ["Q1 2025", "Q2 2025", "Q3 2025", "Q4 2025", "Q1 2026", "Q2 2026"],
-      values: [18, 32, 46, 63, 81, 96],
-      targetValues: [15, 28, 40, 55, 70, 88]
+      labels: ["2020 Q3", "2020 Q4", "2021 Q1", "2021 Q2", "2026 Q4", "Next"],
+      values: [22, 42, 60, 78, 94, 100],
+      targetValues: [20, 35, 50, 68, 85, 96]
     },
     focus: {
-      labels: ["Core Ventures", "Collaborations", "Community", "Digital Presence"],
-      values: [38, 26, 18, 18]
+      labels: ["JMC Motor Builds", "Squad & Moments", "Jhawan Phone", "Merch & Identity"],
+      values: [34, 28, 20, 18]
     }
   },
 
   about: {
     intro:
-      "Jhawan Group brings together personal ambition, practical skill, and reliable execution — powered by our core team including Yusuf Jhawan and Kaka Jhawan.",
+      "Built in our signature electric blue and neon green identity, Jhawan Group brings together creativity, brotherhood, automotive passion, and unforgettable moments.",
     story1:
-      "We started Jhawan Group with one clear principle: when trusted minds unite with real focus, bold ideas turn into lasting achievements. We prioritize personal projects that deliver visible, meaningful outcomes.",
+      "From the very first JMC logo and LOZ 9888 bumper builds in 2020, to printing our official custom blue, red, and black Jhawan Group jerseys in 2021, to launching Jhawan Phone and this live website in 2026 — every chapter is real.",
     story2:
-      "Swap in your exact origin story, city, and proudest achievements anytime inside data.js.",
-    values: ["Trust & Loyalty", "Execution First", "Continuous Growth", "Client Focus", "Teamwork"],
-    vision:
-      "To grow Jhawan Group into a recognized name known for integrity, creative projects, and dependable results.",
-    mission:
-      "To collaborate on high-impact personal projects and deliver real value through everything we offer.",
+      "We believe in showing up together, building fun and ambitious personal projects, and standing behind one motto: We can all be Jhawans.",
+    values: ["We can all be Jhawans", "Brotherhood", "JMC Motor Culture", "Original Branding", "Built Together"],
     promise:
-      "Direct communication, honest commitments, and dedicated effort from the first conversation to final delivery."
+      "Authentic energy, bold neon-green & electric-blue identity, and reliable execution on every project we put our name on."
   },
 
   milestones: [
     {
-      year: "Phase 01",
-      title: "Jhawan Group Founded",
-      icon: "flag",
-      tone: "gold-bg",
+      year: "Sep 2020",
+      title: "JMC Founded",
+      icon: "car",
+      tone: "blue-bg",
       description:
-        "United as a focused personal group built on shared trust, clear goals, and dependable teamwork."
+        "Created the iconic blue & neon-lime JMC (Jhawan Motor Company) emblem and kicked off automotive projects."
     },
     {
-      year: "Phase 02",
-      title: "First Personal Projects",
-      icon: "rocket",
-      tone: "emerald-bg",
+      year: "Oct 2020",
+      title: "LOZ 9888 HQ Shoots",
+      icon: "wrench",
+      tone: "lime-bg",
       description:
-        "Turned early concepts into completed initiatives — update with your exact project names and dates."
+        "Legendary garage & living-room sessions featuring the LOZ 9888 bumper, steering wheel, and full squad photos."
     },
     {
-      year: "Phase 03",
-      title: "Expanding Capabilities",
-      icon: "trending-up",
+      year: "May 2021",
+      title: "Official JG Jerseys",
+      icon: "shirt",
       tone: "cyan-bg",
       description:
-        "Took on bigger challenges, sharpened our skills, and built momentum across new collaborations."
+        "Debuted the Jhawan Group logo and matching blue (Kardar), red (Yousif), and black (Ali) team shirts."
     },
     {
-      year: "Phase 04",
-      title: "Scaling What Comes Next",
-      icon: "globe",
-      tone: "violet-bg",
+      year: "Dec 2026",
+      title: "Jhawan Phone & Website",
+      icon: "smartphone",
+      tone: "lime-bg",
       description:
-        "Welcoming new partners, clients, and ambitious opportunities under the Jhawan Group banner."
+        "Launched the Jhawan Phone concept banner and went live on GitHub Pages with all our real memories."
     }
   ],
 
   projects: [
     {
-      id: "project-1",
-      title: "Flagship Venture Initiative",
-      category: "Core Venture",
+      id: "jmc",
+      title: "JMC — Jhawan Motor Company",
+      category: "Automotive",
+      year: "2020–2026",
+      status: "Flagship Wing",
+      progress: 100,
+      image: "assets/photos/jmc-bumper-duo.jpg",
+      summary:
+        "Our signature motor wing — custom JMC branding, the LOZ 9888 blue bumper build, and steering wheel sessions.",
+      description:
+        "Jhawan Motor Company (JMC) carries the original neon-green-on-electric-blue identity. From designing the JMC logo to hands-on bumper and steering wheel shoots, JMC is pure Jhawan energy.",
+      outcomes: [
+        "Official JMC logo created in electric blue & neon green.",
+        "Iconic LOZ 9888 bumper & steering wheel HQ shoots.",
+        "Foundation for future Jhawan automotive projects."
+      ],
+      tags: ["JMC", "LOZ 9888", "Neon Green & Blue"]
+    },
+    {
+      id: "jhawan-phone",
+      title: "Jhawan Phone (Powered by Android)",
+      category: "Tech Concept",
       year: "2026",
+      status: "Launched Banner",
+      progress: 92,
+      image: "assets/photos/jhawan-phone.jpg",
+      summary:
+        "The viral Jhawan Phone flagship concept — starring all three founders and powered by Android.",
+      description:
+        "Bringing together Kardar Jhawan, Yousif Jhawan (crown edition), and Ali Jhawan in one bold neon-accented launch visual for Jhawan Group's tech concept.",
+      outcomes: [
+        "Custom multi-layer launch banner featuring all 3 founders.",
+        "Built in signature neon-green & blue Jhawan visual style.",
+        "Instant fan favorite across the Jhawan archive."
+      ],
+      tags: ["Jhawan Phone", "Android", "Branding"]
+    },
+    {
+      id: "merch",
+      title: "Official Jhawan Group Jerseys",
+      category: "Merch & Brand",
+      year: "2021",
       status: "Completed",
       progress: 100,
-      image: "assets/project-venture.jpg",
-      tone: "gold",
+      image: "assets/photos/squad-jerseys-back.jpg",
       summary:
-        "Placeholder for your flagship personal project. Add the real name, goal, and standout impact.",
+        "Custom front-and-back printed team shirts featuring the official emblem and each founder's name.",
       description:
-        "Share the full story behind this personal project: why Jhawan Group launched it, the challenges you solved, and how the team worked together to make it a success.",
+        "Matching custom jerseys with the official Jhawan Group logo on both sides and bold names across the back: KARDAR JHAWAN (blue), YOUSIF JHAWAN (red), and ALI JHAWAN (black).",
       outcomes: [
-        "Highlight a measurable win or milestone achieved here.",
-        "Note who benefited or what feedback you received.",
-        "Mention the key lesson or momentum unlocked."
+        "Unified visual identity with the 'We can all be Jhawans' emblem.",
+        "Individual founder colorways (Blue, Red, Black).",
+        "Captured in front and back official lineup photos."
       ],
-      tags: ["Leadership", "Execution", "Team Effort"]
+      tags: ["Merch", "Logo", "Team Uniform"]
     },
     {
-      id: "project-2",
-      title: "Digital Presence & Brand Hub",
-      category: "Digital",
-      year: "2026",
-      status: "Live",
+      id: "squad-hq",
+      title: "HQ Productions & @jhwangroup",
+      category: "Content",
+      year: "2020–2026",
+      status: "Ongoing",
       progress: 100,
-      image: "assets/project-digital.jpg",
-      tone: "cyan",
+      image: "assets/photos/squad-hq-1.jpg",
       summary:
-        "Creating a vibrant online identity presenting Jhawan Group's wins, analytics, and offerings.",
+        "Original squad photography, Instagram posts, creative shoots, and unforgettable Jhawan memories.",
       description:
-        "Hosted on GitHub Pages with interactive charts, particle visuals, 3D tilt cards, and a centralized data file so Jhawan Group can evolve quickly.",
+        "Documenting the brotherhood from day one — Instagram drops like 'Jhawan with bakra', late-night car rooftop shoots, themed costumes, and full HQ group lineups.",
       outcomes: [
-        "Public, mobile-ready home for Jhawan Group.",
-        "Interactive visual analytics powered by Chart.js.",
-        "Simple editing workflow via data.js."
+        "21 curated high-energy moments live in the gallery.",
+        "Consistent, recognizable squad presence.",
+        "Central archive preserved publicly on GitHub Pages."
       ],
-      tags: ["Web Presence", "Branding", "Analytics"]
-    },
-    {
-      id: "project-3",
-      title: "Strategic Group Collaboration",
-      category: "Collaboration",
-      year: "2025",
-      status: "Completed",
-      progress: 95,
-      image: "",
-      tone: "emerald",
-      summary:
-        "Showcase a collaborative effort where the group delivered standout results together.",
-      description:
-        "Detail the project scope, timeline, and how each member contributed their unique strengths to deliver strong outcomes.",
-      outcomes: [
-        "Delivered with clear coordination across all members.",
-        "Built a strong foundation for future opportunities.",
-        "Demonstrated Jhawan Group's practical problem-solving."
-      ],
-      tags: ["Strategy", "Coordination", "Delivery"]
-    },
-    {
-      id: "project-4",
-      title: "Upcoming Community Initiative",
-      category: "Community",
-      year: "2026",
-      status: "In Progress",
-      progress: 68,
-      image: "",
-      tone: "violet",
-      summary:
-        "Highlight an active initiative or upcoming launch currently led by Jhawan Group.",
-      description:
-        "Keep visitors updated on what the group is building right now and how they can get involved or partner with you.",
-      outcomes: [
-        "Active roadmap with clear next milestones.",
-        "Open to feedback, support, or collaborators.",
-        "Designed to create lasting personal and group impact."
-      ],
-      tags: ["Growth", "Innovation", "Upcoming"]
+      tags: ["Instagram", "Photography", "Squad"]
     }
+  ],
+
+  gallery: [
+    { src: "assets/photos/logo.jpg", title: "Official Jhawan Group Logo", cat: "Logos & Merch" },
+    { src: "assets/photos/jmc-logo.jpg", title: "JMC — Jhawan Motor Company Logo", cat: "Logos & Merch" },
+    { src: "assets/photos/squad-jerseys-front.jpg", title: "Official Team Jerseys — Front", cat: "Logos & Merch" },
+    { src: "assets/photos/squad-jerseys-back.jpg", title: "Team Jerseys — Back (Kardar, Yousif, Ali)", cat: "Logos & Merch" },
+    { src: "assets/photos/jhawan-phone.jpg", title: "Jhawan Phone — Powered by Android", cat: "Logos & Merch" },
+    { src: "assets/photos/jmc-bumper-duo.jpg", title: "LOZ 9888 Bumper & Steering Wheel", cat: "JMC Builds" },
+    { src: "assets/photos/jmc-bumper-ali.jpg", title: "Ali Jhawan × LOZ 9888 Bumper", cat: "JMC Builds" },
+    { src: "assets/photos/yousif-rooftop.jpg", title: "Late-Night Car Rooftop Shoot", cat: "JMC Builds" },
+    { src: "assets/photos/squad-hq-1.jpg", title: "HQ Squad Lineup #1", cat: "Squad" },
+    { src: "assets/photos/squad-hq-2.jpg", title: "HQ Squad Lineup #2", cat: "Squad" },
+    { src: "assets/photos/squad-carry.jpg", title: "Kardar & Yousif Carry Classic", cat: "Squad" },
+    { src: "assets/photos/member-kardar.jpg", title: "Kardar Jhawan (Initial D)", cat: "Moments" },
+    { src: "assets/photos/kardar-helmet.jpg", title: "Kardar Gear Check", cat: "Moments" },
+    { src: "assets/photos/kardar-snacks.jpg", title: "Campus Event Throwback", cat: "Moments" },
+    { src: "assets/photos/yousif-helmet.jpg", title: "Yousif Jhawan — Peace Mode", cat: "Moments" },
+    { src: "assets/photos/yousif-nunchucks.jpg", title: "Yousif Ready for Action", cat: "Moments" },
+    { src: "assets/photos/yousif-stickers.jpg", title: "Yousif Icon Pack Showcase", cat: "Moments" },
+    { src: "assets/photos/ali-heisenberg.jpg", title: "Ali Jhawan — Heisenberg Fit", cat: "Moments" },
+    { src: "assets/photos/insta-bakra.jpg", title: "Instagram: Jhawan with Bakra", cat: "Moments" },
+    { src: "assets/photos/moment-minion.jpg", title: "Minion Mask Classic", cat: "Moments" },
+    { src: "assets/photos/moment-boxing.jpg", title: "Ring-Ready Boxing Gloves", cat: "Moments" }
   ],
 
   offerings: [
     {
+      icon: "car",
+      tone: "blue-bg",
+      title: "JMC Builds & Motor Concepts",
+      description:
+        "Passion-driven automotive projects, custom styling ideas, bumper & gear shoots, and bold motor branding.",
+      points: [
+        "Signature JMC visual identity",
+        "Custom car & parts showcases",
+        "Creative automotive shoots"
+      ]
+    },
+    {
+      icon: "palette",
+      tone: "lime-bg",
+      title: "Branding, Logos & Custom Merch",
+      description:
+        "Standout electric-blue & neon-green visuals, group emblems, launch banners, and printed team jerseys.",
+      points: [
+        "Original logo & emblem design",
+        "Custom front/back jersey concepts",
+        "Social & launch banners"
+      ]
+    },
+    {
       icon: "rocket",
-      tone: "gold-bg",
-      title: "Project Execution & Delivery",
-      description:
-        "We take ideas from rough concept to completed outcome with clear ownership and disciplined follow-through.",
-      points: [
-        "End-to-end planning & coordination",
-        "Dedicated core team involvement",
-        "Clear, honest progress updates"
-      ]
-    },
-    {
-      icon: "handshake",
-      tone: "emerald-bg",
-      title: "Strategic Collaboration",
-      description:
-        "Partner with Jhawan Group on ventures, campaigns, or personal initiatives where dependable teamwork matters.",
-      points: [
-        "Flexible partnership models",
-        "Practical problem-solving",
-        "Long-term focus on results"
-      ]
-    },
-    {
-      icon: "cpu",
       tone: "cyan-bg",
-      title: "Custom Solutions & Support",
+      title: "Creative Projects & Collaborations",
       description:
-        "Swap in your exact services anytime — from business and trading to digital, creative, or consulting work.",
+        "Team up with Jhawan Group for personal ventures, tech concepts like Jhawan Phone, or media productions.",
       points: [
-        "Tailored to your exact goals",
+        "Hands-on 3-founder teamwork",
         "Fast, direct communication",
-        "Reliable scope and delivery"
+        "Unforgettable presentation"
       ]
     }
   ],
 
   team: [
     {
-      initials: "YN",
-      name: "Your Name",
-      role: "Co-Founder · Jhawan Group",
-      bio: "Replace with your full name, expertise, and the leadership role you carry in Jhawan Group.",
-      tags: ["Strategy", "Vision"]
+      name: "Kardar Jhawan",
+      role: "Co-Founder · Blue Jersey",
+      jersey: "blue",
+      photo: "assets/photos/member-kardar.jpg",
+      bio: "Driving energy, hands-on builds, and iconic moments across Jhawan Group and JMC.",
+      tags: ["JMC", "Team Blue", "Execution"]
     },
     {
-      initials: "YJ",
-      name: "Yusuf Jhawan",
-      role: "Co-Founder · Jhawan Group",
-      bio: "Core member of Jhawan Group driving momentum, execution, and flagship personal projects.",
-      tags: ["Execution", "Projects"]
+      name: "Yousif Jhawan",
+      role: "Co-Founder · Red Jersey",
+      jersey: "red",
+      photo: "assets/photos/yousif-helmet.jpg",
+      bio: "Creative spark behind Jhawan Phone, visual concepts, shoots, and core leadership.",
+      tags: ["Creative", "Team Red", "Jhawan Phone"]
     },
     {
-      initials: "KJ",
-      name: "Kaka Jhawan",
-      role: "Co-Founder · Jhawan Group",
-      bio: "Core member of Jhawan Group focused on collaboration, growth, and long-term success.",
-      tags: ["Growth", "Partnerships"]
+      name: "Ali Jhawan",
+      role: "Co-Founder · Black Jersey",
+      jersey: "black",
+      photo: "assets/photos/jmc-bumper-ali.jpg",
+      bio: "Key pillar of Jhawan Group & JMC — bringing strategy, builds, and LOZ 9888 energy.",
+      tags: ["Strategy", "Team Black", "LOZ 9888"]
     }
   ],
 
   contact: [
-    { label: "Email", value: "hello@jhawangroup.com (replace)", icon: "mail", tone: "gold-bg" },
-    { label: "Phone / WhatsApp", value: "+92 3XX XXXXXXX (replace)", icon: "phone", tone: "emerald-bg" },
-    { label: "Location", value: "Pakistan (update city)", icon: "map-pin", tone: "cyan-bg" }
+    { label: "Instagram", value: "@jhwangroup", icon: "instagram", tone: "lime-bg" },
+    { label: "GitHub Repository", value: "yousafsohail2335-tech/JhwanGroup", icon: "github", tone: "blue-bg" },
+    { label: "Email / WhatsApp", value: "Add your contact in data.js", icon: "mail", tone: "cyan-bg" }
   ]
 };
